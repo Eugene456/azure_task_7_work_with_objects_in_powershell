@@ -9,5 +9,5 @@ foreach ($file in $files) {
     }
 }
 
-$regions | ConvertTo-Json | Set-Content -Path "$PSScriptRoot/result.json"
+ConvertTo-Json -InputObject @($regions) | Set-Content -Path "$PSScriptRoot/result.json"
 Write-Host "Saved $($regions.Count) regions to result.json"
